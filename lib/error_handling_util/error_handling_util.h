@@ -1,5 +1,5 @@
 #ifndef ERROR_HANDLING_UTIL_H
-#define EROOR_HANDLING_UTIL_H
+#define ERROR_HANDLING_UTIL_H
 
 // Returns from the encompassing context with the err if err != ESP_OK, and allows for cleanup
 #define RETURN_IF_ERROR(err, tag, text, cleanup) \
