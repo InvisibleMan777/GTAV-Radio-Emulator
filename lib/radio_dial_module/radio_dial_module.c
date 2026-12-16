@@ -3,7 +3,7 @@
 #include <esp_check.h>
 
 #include "error_handling_util.h"
-#include "radio_dial.h"
+#include "radio_dial_module.h"
 
 #define TAG "RADIO_DIAL"
 
@@ -18,6 +18,7 @@ static void IRAM_ATTR radio_dial_position_isr(void *arg) {
     BaseType_t higher_priority_task_woken = pdFALSE;
     radio_dial_context_t *context = arg;
 
+    // Increment if s2, decrement if not s2, wrap around 0-18
     context->position = (context->position + (gpio_get_level(context->io_config.s2) ? 1 : 18)) % 19;
     radio_dial_event_t event = {
         .type = RADIO_DIAL_EVENT_POSITION_CHANGE,
@@ -81,7 +82,7 @@ static esp_err_t init_io(radio_dial_context_t *context) {
     return ESP_OK;
 }
 
-esp_err_t contruct_radio_dial(radio_dial_io_config_t io_config, radio_dial_handle_t *handle) {
+esp_err_t contruct_radio_dial(radio_dial_io_config_t io_config, uint8_t initial_position, radio_dial_handle_t *handle) {
     // Create context
     radio_dial_context_t *context = malloc(sizeof(radio_dial_context_t));
     RETURN_IF_ERROR(context == NULL ? ESP_ERR_NO_MEM : ESP_OK, TAG, "memory allocation failed", {});
@@ -92,9 +93,10 @@ esp_err_t contruct_radio_dial(radio_dial_io_config_t io_config, radio_dial_handl
         free(context);
     });
 
+    // Init context
     context->io_config = io_config;
     context->event_queue = event_queue;
-    context->position = 0;
+    context->position = initial_position % 19;
 
     // Init IO
     RETURN_IF_ERROR(init_io(context), TAG, "init IO failed", {
@@ -107,7 +109,7 @@ esp_err_t contruct_radio_dial(radio_dial_io_config_t io_config, radio_dial_handl
         *handle = (radio_dial_handle_t) context;
     }
 
-    ESP_LOGI(TAG, "contructed");
+    ESP_LOGI(TAG, "constructed");
     return ESP_OK;
 }
 
@@ -118,8 +120,8 @@ esp_err_t rec_from_radio_dial_queue(radio_dial_handle_t handle, radio_dial_event
     // Expose context
     radio_dial_context_t *context = handle;
 
+    // Receive from queue
     BaseType_t err = xQueueReceive(context->event_queue, buffer, portMAX_DELAY);
-
     RETURN_IF_ERROR(err != pdTRUE ? ESP_ERR_TIMEOUT : ESP_OK, TAG, "timeout fetchin fetching from queue", {});
 
     return ESP_OK;

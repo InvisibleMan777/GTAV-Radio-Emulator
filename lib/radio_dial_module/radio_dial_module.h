@@ -1,5 +1,5 @@
-#ifndef RADIO_DIAL_H
-#define RADIO_DIAL_H
+#ifndef RADIO_DIAL_MODULE_H
+#define RADIO_DIAL_MODULE_H
 
 #include <driver/gpio.h>
 #include <freertos/FreeRTOS.h>
@@ -26,7 +26,7 @@ typedef struct {
 typedef struct radio_dial_context *radio_dial_handle_t;
 
 // Create radio_dial
-esp_err_t contruct_radio_dial(radio_dial_io_config_t io_conifg, radio_dial_handle_t *handle);
+esp_err_t contruct_radio_dial(radio_dial_io_config_t io_config, uint8_t initial_position, radio_dial_handle_t *handle);
 // Recieve from the radio_dial queue. Waits indefinelty (PortMAX delay) for an event.
 esp_err_t rec_from_radio_dial_queue(radio_dial_handle_t handle, radio_dial_event_t *buffer);
 // Free radio_dial
