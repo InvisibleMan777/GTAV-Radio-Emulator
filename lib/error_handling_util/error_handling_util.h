@@ -12,4 +12,7 @@
         } \
     } while (0)
 
+#define ENSURE_OK_OR_ALREADY_INITIALIZED(err) \
+    ((err) == ESP_ERR_INVALID_STATE ? ESP_OK : (err))
+
 #endif

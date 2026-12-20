@@ -9,7 +9,7 @@
 #include "speaker_module.h"
 
 #define TAG "SPEAKER"
-#define SPEAKER_SAMPLE_RATE 44100
+#define SPEAKER_SAMPLE_RATE 48000
 #define SPEAKER_BITS_PER_SAMPLE I2S_DATA_BIT_WIDTH_16BIT
 
 typedef struct speaker_module_context speaker_context_t;
@@ -227,7 +227,7 @@ esp_err_t construct_speaker(
     return ESP_OK;
 }
 
-esp_err_t rec_from_free_buffer_queue(
+esp_err_t rec_from_free_speaker_buffer_queue(
     speaker_handle_t speaker_handle,
     speaker_buffer_handle_t *speaker_buffer_handle
 ) {
@@ -248,7 +248,7 @@ esp_err_t rec_from_free_buffer_queue(
     return ESP_OK;
 }
 
-esp_err_t load_speaker_buffer(
+esp_err_t load_into_speaker_playback_queue(
     speaker_handle_t speaker_handle,
     speaker_buffer_handle_t buffer_handle,
     const uint8_t *content,

@@ -18,13 +18,17 @@ typedef struct track *track_handle_t;
 
 typedef struct track_reader_context *track_reader_handle_t;
 
-esp_err_t construct_track_reader_module(track_reader_io_config_t io_config, track_reader_handle_t *reader_handle);
+esp_err_t construct_track_reader(track_reader_io_config_t io_config, track_reader_handle_t *reader_handle);
 
 esp_err_t destruct_track_reader_module(track_reader_handle_t reader_handle);
 
 esp_err_t construct_track(track_reader_handle_t reader_handle, const char *folder_name, track_handle_t *track_handle);
 
 esp_err_t destruct_track(track_handle_t track_handle);
+
+esp_err_t open_track_stream(track_handle_t track_handle);
+
+esp_err_t close_track_stream(track_handle_t track_handle);
 
 // Returns the WAV audio-data size, excluding the RIFF/WAVE header.
 esp_err_t get_track_size(track_handle_t track_handle, uint32_t *track_size);

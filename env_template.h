@@ -1,8 +1,45 @@
 #ifndef ENV_H
 #define ENV_H
 
-#define ENV_RADIO_DIAL_S1 1
-#define ENV_RADIO_DIAL_S2 2
-#define ENV_RADIO_DIAL_KEY 3
+#define ENV_SPEAKER_BCLK 14
+#define ENV_SPEAKER_DATA_OUT 15
+#define ENV_SPEAKER_WS 13
+
+#define ENV_TRACK_READER_CS 7
+#define ENV_TRACK_READER_MISO 1
+#define ENV_TRACK_READER_MOSI 5
+#define ENV_TRACK_READER_SCK 2
+
+#define ENV_RADIO_DIAL_S1 8
+#define ENV_RADIO_DIAL_S2 9
+#define ENV_RADIO_DIAL_KEY 10
+#define ENV_RADIO_DIAL_POSITION_KEY "dial_1"
+
+#define ENV_TRACK_01 "Non-Stop Pop FM"
+#define ENV_TRACK_02 "Track 02"
+#define ENV_TRACK_03 "Track 03"
+#define ENV_TRACK_04 "Track 04"
+#define ENV_TRACK_05 "Track 05"
+#define ENV_TRACK_06 "Track 06"
+#define ENV_TRACK_07 "Track 07"
+#define ENV_TRACK_08 "Track 08"
+#define ENV_TRACK_09 "Track 09"
+#define ENV_TRACK_10 "Track 10"
+#define ENV_TRACK_11 "Track 11"
+#define ENV_TRACK_12 "Track 12"
+#define ENV_TRACK_13 "Track 13"
+#define ENV_TRACK_14 "Track 14"
+#define ENV_TRACK_15 "Track 15"
+#define ENV_TRACK_16 "Track 16"
+#define ENV_TRACK_17 "Track 17"
+#define ENV_TRACK_18 "Track 18"
+#define ENV_TRACK_19 "Track 19"
+
+#define ENV_TRACK_FOLDER_NAMES { \
+	ENV_TRACK_01, ENV_TRACK_02, ENV_TRACK_03, ENV_TRACK_04, ENV_TRACK_05, \
+	ENV_TRACK_06, ENV_TRACK_07, ENV_TRACK_08, ENV_TRACK_09, ENV_TRACK_10, \
+	ENV_TRACK_11, ENV_TRACK_12, ENV_TRACK_13, ENV_TRACK_14, ENV_TRACK_15, \
+	ENV_TRACK_16, ENV_TRACK_17, ENV_TRACK_18, ENV_TRACK_19 \
+}
 
 #endif
